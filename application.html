@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Application - Dufuhs Hostel</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="mock-api.js"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="main-nav">
+    <div class="nav-container">
+      <img src="./logo/dufuhsa_logoa.png" alt="Dufuhs School Logo" width="auto" height="60px" />
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="hostel-info.html">Hostel Information</a></li>
+        <li><a href="room-types.html">Room Types</a></li>
+        <li><a href="rules.html">Rules & Regulations</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="application.html">Apply Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Hostel Application Form</h1>
+    
+    <form class="application-form" id="applicationForm">
+      <section class="form-section">
+        <h2>Personal Information</h2>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="regNumber">Registration Number</label>
+            <input type="text" id="regNumber" name="regNumber" placeholder="dufuhs/department/year/regno" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="">Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      
+      <section class="form-section">
+        <h2>Academic Information</h2>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="department">Department</label>
+            <input type="text" id="department" name="department" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="year">Year of Study</label>
+            <select id="year" name="year" required>
+              <option value="">Select Year</option>
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+              <option value="5">5th Year</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="program">Program of Study</label>
+          <input type="text" id="program" name="program" required>
+        </div>
+      </section>
+      
+      <section class="form-section">
+        <h2>Hostel Preferences</h2>
+        
+        <div class="form-group">
+          <label for="hostelType">Preferred Hostel Type</label>
+          <select id="hostelType" name="hostelType" required>
+            <option value="">Select Hostel Type</option>
+            <option value="girls">Girls Hostel</option>
+            <option value="boys">Boys Hostel</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="roomType">Preferred Room Type</label>
+          <select id="roomType" name="roomType">
+            <option value="">No Preference</option>
+            <option value="standard">Standard Room (8 beds)</option>
+            <option value="premium">Premium Room (4 beds)</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="specialRequests">Special Requests/Requirements</label>
+          <textarea id="specialRequests" name="specialRequests" rows="3" placeholder="Medical conditions, accessibility needs, etc."></textarea>
+        </div>
+      </section>
+      
+      <section class="form-section">
+        <h2>Emergency Contact</h2>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="emergencyName">Emergency Contact Name</label>
+            <input type="text" id="emergencyName" name="emergencyName" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="emergencyPhone">Emergency Contact Phone</label>
+            <input type="tel" id="emergencyPhone" name="emergencyPhone" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="emergencyRelation">Relationship to Student</label>
+          <input type="text" id="emergencyRelation" name="emergencyRelation" placeholder="e.g., Parent, Guardian, Sibling" required>
+        </div>
+      </section>
+      
+      <section class="form-section">
+        <div class="declaration">
+          <label class="checkbox-label">
+            <input type="checkbox" id="declaration" name="declaration" required>
+            I declare that all information provided is true and accurate. I agree to abide by the hostel rules and regulations.
+          </label>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Submit Application</button>
+          <button type="reset" class="reset-btn">Reset Form</button>
+        </div>
+      </section>
+    </form>
+    
+    <div id="applicationMessage" class="application-message" style="display:none;"></div>
+  </div>
+
+  <script>
+    // Mock API integration functions
+    const API_BASE_URL = 'http://localhost:3000/api';
+
+    async function submitApplication(formData) {
+      try {
+        // Use mock API for local storage
+        const mockAPI = new window.MockHostelAPI();
+        
+        // Register student first
+        const studentData = {
+          registrationNumber: formData.get('regNumber'),
+          name: formData.get('fullName'),
+          email: formData.get('email'),
+          phone: formData.get('phone'),
+          department: formData.get('department'),
+          year: parseInt(formData.get('year'))
+        };
+
+        const student = mockAPI.registerStudent(studentData);
+
+        // Submit application
+        const applicationData = {
+          hostelType: formData.get('hostelType'),
+          roomType: formData.get('roomType'),
+          specialRequests: formData.get('specialRequests'),
+          emergencyContact: {
+            name: formData.get('emergencyName'),
+            phone: formData.get('emergencyPhone'),
+            relation: formData.get('emergencyRelation')
+          }
+        };
+
+        const application = mockAPI.submitApplication(student.id, applicationData);
+
+        return {
+          success: true,
+          student,
+          application,
+          message: 'Application submitted successfully using local storage'
+        };
+      } catch (error) {
+        console.error('Application submission failed:', error);
+        throw error;
+      }
+    }
+
+    document.getElementById('applicationForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      const messageDiv = document.getElementById('applicationMessage');
+      const submitBtn = this.querySelector('.submit-btn');
+      
+      // Prevent multiple submissions
+      if (submitBtn.disabled) return;
+      
+      // Disable submit button during processing
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      try {
+        const result = await submitApplication(formData);
+
+        messageDiv.style.display = 'block';
+        messageDiv.className = 'application-message success';
+        messageDiv.innerHTML = `
+          <h3>Application Submitted Successfully!</h3>
+          <p>Thank you for your application. Your submission has been received.</p>
+          <div class="application-summary">
+            <p><strong>Application ID:</strong> ${result.application?.id || result.application?.applicationId || 'N/A'}</p>
+            <p><strong>Student ID:</strong> ${result.student?.id || 'N/A'}</p>
+            <p><strong>Status:</strong> Under Review</p>
+            <p><strong>Hostel Type:</strong> ${result.application?.hostelType || formData.get('hostelType')}</p>
+            <p><strong>Next Steps:</strong> You will receive a confirmation email shortly.</p>
+          </div>
+          <button onclick="resetForm()" class="view-data-btn">Submit Another Application</button>
+        `;
+
+      } catch (error) {
+        messageDiv.style.display = 'block';
+        messageDiv.className = 'application-message error';
+        messageDiv.innerHTML = `
+          <h3>Application Submission Failed</h3>
+          <p>Error: ${error.message}</p>
+          <p>Please check your information and try again.</p>
+        `;
+      } finally {
+        // Re-enable submit button
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application';
+      }
+
+      // Don't reset form automatically - let user do it manually if needed
+      // this.reset();
+
+      // Scroll to message
+      messageDiv.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function resetForm() {
+      document.getElementById('applicationForm').reset();
+      document.getElementById('applicationMessage').style.display = 'none';
+    }
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <img src="./logo/dufuhsa_logoa.png" alt="Dufuhs School Logo" width="auto" height="50px" />
+          <p>Dufuhs Hostel - Your home away from home</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hostel-info.html">Hostel Information</a></li>
+            <li><a href="room-types.html">Room Types</a></li>
+            <li><a href="rules.html">Rules & Regulations</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p><strong>Admissions:</strong> +234-708-847-9932</p>
+          <p><strong>Payment Issues:</strong> +234-904-972-1730</p>
+          <p>✉️ info@dufuhs.edu.ng</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Dufuhs University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

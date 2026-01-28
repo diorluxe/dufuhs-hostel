@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dufuhs Hostel Allocation Portal</title>
+
+  <link rel="stylesheet" href="carousel.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="main-nav">
+    <div class="nav-container">
+      <img src="./logo/dufuhsa_logoa.png" alt="Dufuhs School Logo" width="auto" height="60px" />
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="hostel-info.html">Hostel Information</a></li>
+        <li><a href="room-types.html">Room Types</a></li>
+        <li><a href="rules.html">Rules & Regulations</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="application.html">Apply Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Welcome to Dufuhs Hostel</h1>
+      <p>Your home away from home. Experience comfortable living with modern facilities and a supportive community.</p>
+      <div class="hero-buttons">
+        <a href="application.html" class="btn-primary">Apply for Hostel</a>
+        <a href="hostel-info.html" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+    
+    <!-- CAROUSEL -->
+    <div class="hero carousel-hero">
+      <div class="carousel">
+        <div class="slides">
+          <div class="slide" style="background-image:url('./logo/bgr_5aa.jpg'); background-position: top center;"></div>
+          <div class="slide" style="background-image:url('./logo/mariculation_success_f.jpg'); background-position: top center;"></div>
+          <div class="slide" style="background-image:url('./logo/hostel.jpg'); background-position: center;"></div>
+        </div>
+        <button class="nav prev">‹</button>
+        <button class="nav next">›</button>
+        <div class="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <section class="quick-links">
+    <div class="container">
+      <h2>Quick Access</h2>
+      <div class="links-grid">
+        <a href="application.html" class="link-card">
+          <h3>🏠 Apply for Accommodation</h3>
+          <p>Submit your hostel application online</p>
+        </a>
+        
+        <a href="room-types.html" class="link-card">
+          <h3>🛏️ Room Types</h3>
+          <p>Explore available room options</p>
+        </a>
+        
+        <a href="rules.html" class="link-card">
+          <h3>📋 Rules & Regulations</h3>
+          <p>Important guidelines for residents</p>
+        </a>
+        
+        <a href="contact.html" class="link-card">
+          <h3>📞 Contact Us</h3>
+          <p>Get in touch with our team</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features-section">
+    <div class="container">
+      <h2>Why Choose Dufuhs Hostel?</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3>🏢 Modern Facilities</h3>
+          <p>State-of-the-art infrastructure with Wi-Fi, laundry, and recreational areas</p>
+        </div>
+        
+        <div class="feature-item">
+          <h3>🔒 24/7 Security</h3>
+          <p>Round-the-clock security personnel and CCTV surveillance</p>
+        </div>
+        
+        <div class="feature-item">
+          <h3>☕ Café</h3>
+          <p>Nutritious meals bought at affordable prices, served fresh three times daily</p>
+        </div>
+        
+        <div class="feature-item">
+          <h3>📚 Study Environment</h3>
+          <p>Quiet study areas and library access for academic excellence</p>
+        </div>
+        
+        <div class="feature-item">
+          <h3>👥 Community</h3>
+          <p>Friendly community of students from diverse backgrounds</p>
+        </div>
+        
+        <div class="feature-item">
+          <h3>📍 Prime Location</h3>
+          <p>Located within campus premises for easy access to classes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALLOCATION PORTAL ACCESS (existing functionality) -->
+  <div class="portal-access">
+    <div class="container">
+      <h2>Hostel Allocation Portal</h2>
+      <p>Already applied? Access the allocation system to select your room.</p>
+      <button id="enterPortalBtn" class="btn-primary">Enter Allocation Portal</button>
+    </div>
+  </div>
+
+  <!-- LOGIN BOX -->
+  <div id="loginContainer" style="display:none;">
+    <div id="loginBox">
+      <h2>Student Login</h2>
+      <input type="text" id="regNo" placeholder="dufuhs/department/year/regno" />
+      <button id="loginBtn">Verify</button>
+      <p id="loginError" style="color:red; display:none;">Invalid registration</p>
+    </div>
+  </div>
+
+  <!-- HOSTEL SELECTION BOXES (after login) -->
+  <div id="hostelChoice" style="display:none;">
+    <div class="hostelBox" data-type="girls">Girls Hostel</div>
+    <div class="hostelBox" data-type="boys">Boys Hostel</div>
+  </div>
+
+  <!-- MAIN CONTAINER (original content) -->
+  <div class="container" id="mainContent" style="display:none;">
+
+    <!-- HEADER -->
+    <header>
+      <img src="./logo/dufuhsa_logoa.png" alt="Dufuhs School Logo" width="auto" height="100px" />
+    </header>
+
+    <!-- CAROUSEL -->
+    <div class="hero carousel-hero">
+      <div class="carousel">
+        <div class="slides">
+          <div class="slide" style="background-image:url('./logo/bgr_5aa.jpg'); background-position: top center;"></div>
+          <div class="slide" style="background-image:url('./logo/mariculation_success_f.jpg'); background-position: top center;"></div>
+          <div class="slide" style="background-image:url('./logo/hostel.jpg'); background-position: center;"></div>
+        </div>
+        <button class="nav prev">‹</button>
+        <button class="nav next">›</button>
+        <div class="dots"></div>
+      </div>
+    </div>
+
+    <!-- HOSTELS CONTAINER -->
+    <div id="hostels-container"></div>
+
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox">
+      <p id="modalText">Confirm selection?</p>
+      <div class="modal-buttons">
+        <button id="confirmBtn">Confirm</button>
+        <button id="cancelBtn" class="cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  <!-- PRINT OVERLAY -->
+  <div id="printOverlay" class="print-overlay" style="display:none;">
+    <div class="print-card">
+      <h3>Selection Index</h3>
+      <p id="selectionIndex" class="selection-index">#000000</p>
+      <div class="print-buttons">
+        <button id="printBtn">Print</button>
+        <button id="finishBtn" class="cancel-btn">Finish</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ACCESS BLOCKER (shown after printing/finishing) -->
+  <div id="accessBlocked" class="access-blocked" style="display:none;">
+    <div class="access-card">
+      <h2>Access Ended</h2>
+      <p>Your selection has been recorded.</p>
+    </div>
+
+    <!-- Carousel shown while access is blocked -->
+    <div class="hero carousel-hero blocked-carousel">
+      <div class="carousel">
+        <div class="slides">
+          <div class="slide" style="background-image:url('./logo/bgr_5aa.jpg'); background-position: top center;"></div>
+          <div class="slide" style="background-image:url('./logo/mariculation_success_f.jpg'); background-position: top center;"></div>
+          <div class="slide" style="background-image:url('./logo/hostel.jpg'); background-position: center;"></div>
+        </div>
+        <button class="nav prev">‹</button>
+        <button class="nav next">›</button>
+        <div class="dots"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <img src="./logo/dufuhsa_logoa.png" alt="Dufuhs School Logo" width="auto" height="50px" />
+          <p>Dufuhs Hostel - Your home away from home</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="hostel-info.html">Hostel Information</a></li>
+            <li><a href="room-types.html">Room Types</a></li>
+            <li><a href="rules.html">Rules & Regulations</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p><strong>Admissions:</strong> +234-708-847-9932</p>
+          <p><strong>Payment Issues:</strong> +234-904-972-1730</p>
+          <p>✉️ info@dufuhs.edu.ng</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Dufuhs University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="carousel.js"></script>
+  <script src="script.js"></script>
+
+  <!-- PRINT SHEET (print-only; populated before print) -->
+  <div id="printSheet" style="display:none;">
+    <div class="print-sheet-content">
+      <img src="./logo/dufuhsa_logoa.png" alt="DUFUHS Logo" class="print-logo" />
+      <h1>DUFUHS Hostel Allocation</h1>
+      <p><strong>Registration No:</strong> <span id="printReg">-</span></p>
+      <p><strong>Room:</strong> <span id="printRoom">-</span></p>
+      <p><strong>Reservation ID:</strong> <span id="printRes">-</span></p>
+    </div>
+  </div>
+</body>
+</html>
